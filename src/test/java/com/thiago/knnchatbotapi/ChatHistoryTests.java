@@ -1,10 +1,13 @@
 package com.thiago.knnchatbotapi;
 
+import com.thiago.knnchatbotapi.config.CorsConfig;
+import com.thiago.knnchatbotapi.config.RateLimitFilter;
 import com.thiago.knnchatbotapi.services.GeminiService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -17,6 +20,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -30,6 +34,31 @@ class ChatHistoryTests {
     private GeminiService geminiService;
 
     private MockMvc mvc;
+
+    @Test
+    void exposesRetryAfterOnCrossOriginRateLimitResponses() throws Exception {
+        String origin = "https://cineclub.example";
+        MockMvc rateLimitedMvc = MockMvcBuilders.webAppContextSetup(applicationContext)
+                .addFilters(new CorsConfig(origin).apiCorsFilter().getFilter(), new RateLimitFilter())
+                .build();
+
+        for (int attempt = 0; attempt < 10; attempt++) {
+            rateLimitedMvc.perform(post("/api/v1/messages")
+                            .header(HttpHeaders.ORIGIN, origin)
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"message\":\"zzzz\"}"))
+                    .andExpect(status().isOk());
+        }
+
+        rateLimitedMvc.perform(post("/api/v1/messages")
+                        .header(HttpHeaders.ORIGIN, origin)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\":\"zzzz\"}"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, origin))
+                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.RETRY_AFTER))
+                .andExpect(header().string(HttpHeaders.RETRY_AFTER, "6"));
+    }
 
     @BeforeEach
     void setUp() {
