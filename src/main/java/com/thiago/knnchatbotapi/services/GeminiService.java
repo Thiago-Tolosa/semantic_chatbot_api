@@ -65,7 +65,7 @@ public class GeminiService {
 
         GenerateContentConfig config = GenerateContentConfig.builder()
                 .systemInstruction(Content.fromParts(Part.fromText(SYSTEM_INSTRUCTION)))
-                .maxOutputTokens(250)
+                .maxOutputTokens(600)
                 .build();
 
         GenerateContentResponse response = client.models.generateContent(
