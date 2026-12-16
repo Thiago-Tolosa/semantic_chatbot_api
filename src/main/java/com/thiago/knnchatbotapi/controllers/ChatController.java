@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/chat")
+@RequestMapping("/api/v1/messages")
 public class ChatController {
 
     private final ChatServices chatServices;
@@ -19,10 +19,6 @@ public class ChatController {
     }
     @PostMapping
     public ChatResponse chat(@RequestBody ChatRequest request) {
-        ChatResponse response = new ChatResponse();
-
-        response.setAnswer(chatServices.answer(request.getMessage()));
-
-        return response;
+        return new ChatResponse(chatServices.answer(request.message(), request.history()));
     }
 }

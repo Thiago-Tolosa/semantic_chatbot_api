@@ -1,15 +1,10 @@
 package com.thiago.knnchatbotapi.dto;
 
-public class ChatRequest {
-    private String message;
+import java.util.List;
 
-    public ChatRequest () { }
+public record ChatRequest(String message, List<ChatHistoryMessage> history) {
 
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
+    public ChatRequest {
+        history = history == null ? List.of() : List.copyOf(history);
     }
 }

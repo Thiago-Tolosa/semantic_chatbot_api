@@ -6,212 +6,359 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ChatDataset {
-    private final List<TrainingExample> data = new ArrayList<TrainingExample>();
+
+    private final List<TrainingExample> data;
 
     public ChatDataset() {
-        this.data.add(new TrainingExample("O que é uma estrutura de dados?", "Uma estrutura de dados é uma forma de organizar e armazenar informações para facilitar seu acesso e manipulação."));
-        this.data.add(new TrainingExample("Para que serve uma estrutura de dados?", "Ela organiza os dados de forma eficiente para diferentes tipos de operações, como busca, inserção e remoção."));
-        this.data.add(new TrainingExample("O que é uma lista encadeada?", "É uma estrutura formada por nós conectados por referências, permitindo inserções e remoções eficientes."));
-        this.data.add(new TrainingExample("Qual a diferença entre uma lista encadeada e um vetor?", "O vetor armazena elementos em posições contíguas, enquanto a lista encadeada utiliza nós ligados por referências."));
-        this.data.add(new TrainingExample("Quando devo usar uma lista encadeada?", "Ela é indicada quando há muitas inserções e remoções de elementos durante a execução."));
-        this.data.add(new TrainingExample("O que é uma pilha?", "Pilha é uma estrutura que segue o princípio LIFO, onde o último elemento inserido é o primeiro a ser removido."));
-        this.data.add(new TrainingExample("Como funciona uma pilha?", "Os elementos são inseridos e removidos apenas pelo topo da estrutura."));
-        this.data.add(new TrainingExample("O que significa LIFO?", "LIFO significa Last In, First Out, ou seja, o último a entrar é o primeiro a sair."));
-        this.data.add(new TrainingExample("Em quais situações uma pilha é utilizada?", "Ela é usada em chamadas de funções, desfazer ações e avaliação de expressões."));
-        this.data.add(new TrainingExample("O que é uma fila?", "Fila é uma estrutura que segue o princípio FIFO, onde o primeiro elemento inserido é o primeiro a ser removido."));
-        this.data.add(new TrainingExample("Como funciona uma fila?", "Os elementos entram no final da fila e saem pelo início."));
-        this.data.add(new TrainingExample("O que significa FIFO?", "FIFO significa First In, First Out, ou seja, o primeiro a entrar é o primeiro a sair."));
-        this.data.add(new TrainingExample("Quando é recomendado utilizar uma fila?", "Ela é indicada quando os elementos precisam ser processados na ordem de chegada."));
-        this.data.add(new TrainingExample("Qual a diferença entre pilha e fila?", "A pilha utiliza LIFO, enquanto a fila utiliza FIFO."));
-        this.data.add(new TrainingExample("O que é uma tabela hash?", "É uma estrutura que associa chaves a valores usando uma função hash."));
-        this.data.add(new TrainingExample("Para que serve uma tabela hash?", "Ela permite localizar elementos rapidamente por meio de uma chave."));
-        this.data.add(new TrainingExample("Como funciona uma função hash?", "Ela transforma uma chave em um índice utilizado para armazenar ou localizar um elemento."));
-        this.data.add(new TrainingExample("O que é uma colisão em tabela hash?", "É quando duas chaves diferentes produzem o mesmo índice."));
-        this.data.add(new TrainingExample("Como resolver colisões em uma tabela hash?", "As técnicas mais comuns são encadeamento e endereçamento aberto."));
-        this.data.add(new TrainingExample("O que é um HashMap em Java?", "É uma implementação da interface Map baseada em tabela hash."));
-        this.data.add(new TrainingExample("Quando usar um HashMap?", "Quando for necessário realizar buscas rápidas por meio de uma chave."));
-        this.data.add(new TrainingExample("HashMap aceita chaves duplicadas?", "Não. Cada chave deve ser única."));
-        this.data.add(new TrainingExample("HashMap aceita valores duplicados?", "Sim. Valores podem se repetir mesmo com chaves diferentes."));
-        this.data.add(new TrainingExample("O que é uma árvore em estrutura de dados?", "É uma estrutura hierárquica formada por nós conectados entre si."));
-        this.data.add(new TrainingExample("O que é o nó raiz de uma árvore?", "É o primeiro nó da árvore, do qual todos os outros descendem."));
-        this.data.add(new TrainingExample("O que é um nó folha?", "É um nó que não possui filhos."));
-        this.data.add(new TrainingExample("O que é uma árvore binária?", "É uma árvore em que cada nó possui no máximo dois filhos."));
-        this.data.add(new TrainingExample("Para que serve uma árvore binária de busca?", "Ela organiza os dados para permitir buscas, inserções e remoções eficientes."));
-        this.data.add(new TrainingExample("Como funciona uma árvore binária de busca?", "Os valores menores ficam à esquerda do nó e os maiores à direita."));
-        this.data.add(new TrainingExample("O que significa percorrer uma árvore?", "Significa visitar seus nós seguindo uma determinada ordem."));
-        this.data.add(new TrainingExample("O que é busca em largura?", "É um algoritmo que visita os nós de uma estrutura nível por nível."));
-        this.data.add(new TrainingExample("O que é BFS?", "BFS é o algoritmo Breadth-First Search, utilizado para percorrer grafos ou árvores em largura."));
-        this.data.add(new TrainingExample("Qual estrutura de dados a BFS utiliza?", "Ela utiliza uma fila para controlar os próximos nós a serem visitados."));
-        this.data.add(new TrainingExample("Quando a BFS é uma boa escolha?", "Ela é útil para encontrar o menor caminho em grafos não ponderados."));
-        this.data.add(new TrainingExample("O que é busca em profundidade?", "É um algoritmo que explora um caminho completamente antes de voltar."));
-        this.data.add(new TrainingExample("O que significa DFS?", "DFS significa Depth-First Search, um algoritmo de busca em profundidade."));
-        this.data.add(new TrainingExample("Qual estrutura de dados a DFS utiliza?", "Ela normalmente utiliza uma pilha ou recursão."));
-        this.data.add(new TrainingExample("Quando usar DFS?", "Ela é útil para explorar completamente grafos, árvores e detectar componentes."));
-        this.data.add(new TrainingExample("Qual a principal diferença entre BFS e DFS?", "A BFS visita por níveis, enquanto a DFS aprofunda um caminho antes de retornar."));
-        this.data.add(new TrainingExample("O que é um algoritmo de ordenação?", "É um algoritmo que reorganiza os elementos de uma coleção em uma determinada ordem."));
-        this.data.add(new TrainingExample("Para que serve um algoritmo de ordenação?", "Ele facilita buscas, organização e processamento dos dados."));
-        this.data.add(new TrainingExample("O que é o Bubble Sort?", "É um algoritmo simples que compara elementos adjacentes e troca suas posições quando necessário."));
-        this.data.add(new TrainingExample("O Bubble Sort é eficiente?", "Não. Seu desempenho é ruim para grandes conjuntos de dados."));
-        this.data.add(new TrainingExample("O que é o Selection Sort?", "É um algoritmo que encontra o menor elemento e o coloca na posição correta a cada passo."));
-        this.data.add(new TrainingExample("Como funciona o Insertion Sort?", "Ele insere cada elemento na posição correta dentro da parte já ordenada da coleção."));
-        this.data.add(new TrainingExample("Quando o Insertion Sort é uma boa opção?", "Ele funciona bem para coleções pequenas ou quase ordenadas."));
-        this.data.add(new TrainingExample("O que é o Merge Sort?", "É um algoritmo de divisão e conquista que divide a lista e depois intercala as partes ordenadas."));
-        this.data.add(new TrainingExample("Como funciona o Merge Sort?", "Ele divide o problema em partes menores, ordena cada uma e depois realiza a intercalação."));
-        this.data.add(new TrainingExample("O que é o Quick Sort?", "É um algoritmo de ordenação que utiliza um pivô para particionar os elementos."));
-        this.data.add(new TrainingExample("Por que o Quick Sort costuma ser rápido?", "Porque normalmente divide os dados em partes equilibradas, reduzindo o número de comparações."));
-        this.data.add(new TrainingExample("Pra que serve uma árvore binária de busca?", "Ela organiza os elementos de forma que buscas, inserções e remoções possam ser realizadas com eficiência."));
-        this.data.add(new TrainingExample("Por que uma tabela hash costuma ser tão rápida?", "Porque utiliza uma função hash para acessar diretamente a posição onde o elemento está armazenado."));
-        this.data.add(new TrainingExample("É possível remover elementos de uma lista encadeada facilmente?", "Sim. Desde que o nó anterior seja conhecido, a remoção é eficiente."));
-        this.data.add(new TrainingExample("Qual estrutura é ideal para implementar o recurso de desfazer?", "Uma pilha, pois a última ação realizada deve ser a primeira a ser desfeita."));
-        this.data.add(new TrainingExample("Qual estrutura representa uma fila de impressão?", "Uma fila, pois os documentos normalmente são processados na ordem em que chegam."));
-        this.data.add(new TrainingExample("Por que um vetor precisa de memória contígua?", "Porque seus elementos são armazenados lado a lado na memória."));
-        this.data.add(new TrainingExample("Uma lista encadeada ocupa memória contínua?", "Não. Seus nós podem estar distribuídos em diferentes posições da memória."));
-        this.data.add(new TrainingExample("Qual estrutura oferece acesso direto por índice?", "O vetor oferece acesso direto aos elementos por meio do índice."));
-        this.data.add(new TrainingExample("Por que procurar um elemento em uma lista encadeada pode ser mais lento?", "Porque normalmente é necessário percorrer os nós sequencialmente até encontrar o elemento."));
-        this.data.add(new TrainingExample("O que acontece quando muitas colisões ocorrem em uma tabela hash?", "O desempenho das operações pode diminuir devido ao aumento das comparações."));
-        this.data.add(new TrainingExample("Como o HashMap encontra um valor associado a uma chave?", "Ele calcula o hash da chave e utiliza esse resultado para localizar o elemento."));
-        this.data.add(new TrainingExample("Existe uma ordem garantida dos elementos em um HashMap?", "Não. O HashMap não garante a ordem de armazenamento ou de iteração."));
-        this.data.add(new TrainingExample("Uma árvore pode possuir mais de dois filhos por nó?", "Sim. Apenas árvores binárias limitam cada nó a no máximo dois filhos."));
-        this.data.add(new TrainingExample("Por que árvores representam hierarquias naturalmente?", "Porque cada nó pode possuir filhos, formando níveis de relacionamento."));
-        this.data.add(new TrainingExample("Qual algoritmo encontra primeiro os vizinhos de um nó?", "A busca em largura visita primeiro os nós mais próximos."));
-        this.data.add(new TrainingExample("Se eu quiser explorar um caminho inteiro antes dos demais, qual algoritmo devo usar?", "A busca em profundidade é a mais indicada para esse comportamento."));
-        this.data.add(new TrainingExample("A recursão pode substituir uma pilha?", "Sim. Chamadas recursivas utilizam a pilha de execução da linguagem."));
-        this.data.add(new TrainingExample("O que significa dizer que um algoritmo é recursivo?", "Significa que ele resolve um problema chamando a si mesmo para resolver partes menores."));
-        this.data.add(new TrainingExample("Qual algoritmo de ordenação utiliza a estratégia de dividir para conquistar?", "O Merge Sort utiliza essa estratégia."));
-        this.data.add(new TrainingExample("O Quick Sort depende da escolha de um pivô?", "Sim. O pivô é usado para dividir os elementos em grupos menores e maiores."));
-        this.data.add(new TrainingExample("Por que algoritmos de ordenação são importantes?", "Porque dados ordenados facilitam buscas e outras operações de processamento."));
-        this.data.add(new TrainingExample("O que mede a complexidade de um algoritmo?", "Ela estima como o consumo de tempo ou memória cresce conforme a entrada aumenta."));
-        this.data.add(new TrainingExample("Para que serve a notação Big O?", "Ela descreve o crescimento assintótico do custo de um algoritmo."));
-        this.data.add(new TrainingExample("O que significa complexidade O(1)?", "Significa que o tempo de execução permanece constante independentemente da quantidade de dados."));
-        this.data.add(new TrainingExample("O que representa uma complexidade O(n)?", "Representa um crescimento linear em relação ao tamanho da entrada."));
-        this.data.add(new TrainingExample("Por que algoritmos O(log n) costumam ser eficientes?", "Porque o número de operações cresce lentamente mesmo para entradas grandes."));
-        this.data.add(new TrainingExample("O que caracteriza uma complexidade O(n²)?", "O número de operações cresce aproximadamente com o quadrado da quantidade de elementos."));
-        this.data.add(new TrainingExample("O que é orientação a objetos?", "É um paradigma que organiza programas em objetos que combinam dados e comportamentos."));
-        this.data.add(new TrainingExample("Por que utilizar orientação a objetos?", "Ela melhora a organização, reutilização e manutenção do código."));
-        this.data.add(new TrainingExample("Qual é a função de uma classe em Java?", "Ela define os atributos e comportamentos que seus objetos possuirão."));
-        this.data.add(new TrainingExample("O que diferencia uma classe de um objeto?", "A classe é o modelo; o objeto é uma instância criada a partir desse modelo."));
-        this.data.add(new TrainingExample("O que significa encapsular dados?", "Significa proteger o acesso aos atributos e controlá-lo por meio de métodos."));
-        this.data.add(new TrainingExample("Por que atributos costumam ser privados?", "Para impedir alterações diretas e preservar a consistência do objeto."));
-        this.data.add(new TrainingExample("Qual é a finalidade dos métodos getters?", "Permitir a leitura controlada dos atributos."));
-        this.data.add(new TrainingExample("Para que servem os métodos setters?", "Permitir alterações controladas nos atributos."));
-        this.data.add(new TrainingExample("Como a herança ajuda no desenvolvimento?", "Ela permite reutilizar características de uma classe existente."));
-        this.data.add(new TrainingExample("O que é polimorfismo em poucas palavras?", "É a capacidade de utilizar um mesmo método com comportamentos diferentes."));
-        this.data.add(new TrainingExample("Por que interfaces são úteis em Java?", "Porque definem contratos que diferentes classes podem implementar."));
-        this.data.add(new TrainingExample("O que é um construtor?", "É um método especial chamado durante a criação de um objeto."));
-        this.data.add(new TrainingExample("Quando um construtor é executado?", "Ele é executado automaticamente quando um objeto é criado."));
-        this.data.add(new TrainingExample("Qual a finalidade da palavra-chave this em Java?", "Ela referencia o próprio objeto atual."));
-        this.data.add(new TrainingExample("Por que usar a palavra static em Java?", "Para indicar que um atributo ou método pertence à classe e não às instâncias."));
-        this.data.add(new TrainingExample("Qual a função do método main em Java?", "Ele representa o ponto de entrada da execução de uma aplicação."));
-        this.data.add(new TrainingExample("O que acontece quando uma variável local não é inicializada?", "Ela não pode ser utilizada antes de receber um valor."));
-        this.data.add(new TrainingExample("Para que serve um banco de dados?", "Ele armazena, organiza e permite consultar informações de forma eficiente."));
-        this.data.add(new TrainingExample("O que é uma tabela em um banco de dados relacional?", "É uma estrutura composta por linhas e colunas onde os dados são armazenados."));
-        this.data.add(new TrainingExample("Qual a diferença entre uma linha e uma coluna em uma tabela?", "A linha representa um registro, enquanto a coluna representa um atributo."));
-        this.data.add(new TrainingExample("O que é uma chave primária?", "É um campo que identifica cada registro de forma única."));
-        this.data.add(new TrainingExample("Por que utilizar Git em um projeto?", "Porque ele permite controlar versões do código e acompanhar alterações."));
-        this.data.add(new TrainingExample("O que significa fazer um commit?", "Significa registrar um conjunto de alterações no histórico do repositório."));
-        this.data.add(new TrainingExample("Para que serve uma branch no Git?", "Ela permite desenvolver funcionalidades de forma isolada."));
-        this.data.add(new TrainingExample("O que acontece durante um merge?", "As alterações de uma branch são incorporadas em outra."));
-        this.data.add(new TrainingExample("Qual é o papel do backend em uma aplicação?", "Ele processa regras de negócio, manipula dados e atende às requisições do cliente."));
-        this.data.add(new TrainingExample("Por que APIs são importantes no backend?", "Porque permitem a comunicação entre sistemas por meio de interfaces bem definidas."));
-        this.data.add(new TrainingExample("O que faz uma API REST?", "Ela disponibiliza recursos por meio de requisições HTTP utilizando princípios REST."));
-        this.data.add(new TrainingExample("Qual é a responsabilidade do servidor em uma aplicação web?", "Receber requisições, processá-las e devolver uma resposta ao cliente."));
-        this.data.add(new TrainingExample("Ainda não entendi, o que exatamente faz uma tabela hash?", "Ela associa uma chave a um valor usando uma função hash para tornar as buscas mais rápidas."));
-        this.data.add(new TrainingExample("Por que tanta gente recomenda usar HashMap?", "Porque ele oferece buscas, inserções e remoções rápidas na maioria dos casos."));
-        this.data.add(new TrainingExample("Se eu precisar encontrar um valor rapidamente, qual estrutura costuma ser indicada?", "Uma tabela hash costuma ser a melhor escolha quando a busca é feita por chave."));
-        this.data.add(new TrainingExample("Em que situação uma lista encadeada é melhor que um vetor?", "Quando há muitas inserções e remoções de elementos ao longo da execução."));
-        this.data.add(new TrainingExample("Vale a pena trocar um vetor por uma lista encadeada sempre?", "Não. Vetores são melhores quando o acesso por índice é frequente."));
-        this.data.add(new TrainingExample("Por que acessar um vetor é tão rápido?", "Porque seus elementos ficam armazenados em posições contíguas de memória."));
-        this.data.add(new TrainingExample("Se eu souber o índice de um elemento em um vetor, preciso percorrer a estrutura?", "Não. O acesso ao índice é direto."));
-        this.data.add(new TrainingExample("Toda busca em lista encadeada começa pelo primeiro elemento?", "Sim. Normalmente é preciso percorrer os nós a partir do início."));
-        this.data.add(new TrainingExample("Qual estrutura segue a ideia de último que entra é o primeiro que sai?", "A pilha segue esse comportamento."));
-        this.data.add(new TrainingExample("Existe alguma estrutura baseada em primeiro que entra, primeiro que sai?", "Sim. Esse é o funcionamento de uma fila."));
-        this.data.add(new TrainingExample("Se eu estiver modelando uma fila de atendimento, qual estrutura devo usar?", "Uma fila, pois respeita a ordem de chegada."));
-        this.data.add(new TrainingExample("Uma pilha permite remover qualquer elemento?", "Não. Apenas o elemento que está no topo."));
-        this.data.add(new TrainingExample("Na fila posso retirar um elemento do meio?", "Não. A remoção normalmente acontece apenas no início da fila."));
-        this.data.add(new TrainingExample("Qual a vantagem de armazenar dados em uma árvore?", "Ela organiza os elementos de forma hierárquica e pode tornar buscas mais eficientes."));
-        this.data.add(new TrainingExample("Toda árvore possui uma raiz?", "Sim. A raiz é o primeiro nó da estrutura."));
-        this.data.add(new TrainingExample("Como identificar um nó folha?", "É um nó que não possui filhos."));
-        this.data.add(new TrainingExample("Uma árvore binária pode ter três filhos em um nó?", "Não. Cada nó possui no máximo dois filhos."));
-        this.data.add(new TrainingExample("O que acontece se eu inserir valores em uma árvore binária de busca?", "Eles são posicionados conforme a regra de valores menores à esquerda e maiores à direita."));
-        this.data.add(new TrainingExample("Se eu quiser visitar todos os níveis primeiro, qual algoritmo devo escolher?", "A busca em largura é a mais adequada."));
-        this.data.add(new TrainingExample("Qual algoritmo costuma usar uma fila internamente?", "A busca em largura utiliza uma fila."));
-        this.data.add(new TrainingExample("Qual algoritmo normalmente é implementado com recursão?", "A busca em profundidade costuma ser implementada de forma recursiva."));
-        this.data.add(new TrainingExample("DFS e recursão têm relação?", "Sim. A DFS é frequentemente implementada utilizando chamadas recursivas."));
-        this.data.add(new TrainingExample("Existe um algoritmo que explora um caminho até o fim antes de voltar?", "Sim. Esse comportamento é característico da busca em profundidade."));
-        this.data.add(new TrainingExample("Qual ordenação compara elementos vizinhos várias vezes?", "O Bubble Sort funciona realizando comparações entre elementos adjacentes."));
-        this.data.add(new TrainingExample("Qual algoritmo divide o problema em partes menores antes de ordenar?", "O Merge Sort utiliza essa estratégia."));
-        this.data.add(new TrainingExample("Por que o Merge Sort é chamado de divisão e conquista?", "Porque divide a lista em partes menores, resolve cada parte e depois as combina."));
-        this.data.add(new TrainingExample("O Quick Sort organiza os elementos usando o quê?", "Ele utiliza um pivô para particionar os elementos."));
-        this.data.add(new TrainingExample("O que quer dizer dizer que um algoritmo é eficiente?", "Significa que ele realiza a tarefa consumindo pouco tempo e poucos recursos."));
-        this.data.add(new TrainingExample("Como posso comparar dois algoritmos?", "Uma forma comum é analisar suas complexidades utilizando a notação Big O."));
-        this.data.add(new TrainingExample("Big O mede exatamente o tempo em segundos?", "Não. Ela descreve o crescimento do custo do algoritmo conforme a entrada aumenta."));
-        this.data.add(new TrainingExample("Por que estudar Big O é importante?", "Porque ajuda a escolher algoritmos que escalam melhor para grandes volumes de dados."));
-        this.data.add(new TrainingExample("Quanto menor a complexidade, melhor sempre?", "Em geral sim, mas outros fatores como simplicidade e consumo de memória também importam."));
-        this.data.add(new TrainingExample("Qual é a ideia principal da orientação a objetos?", "Representar o sistema por meio de objetos que possuem atributos e comportamentos."));
-        this.data.add(new TrainingExample("Por que criar classes em vez de escrever tudo em um único arquivo?", "Porque facilita a organização, reutilização e manutenção do código."));
-        this.data.add(new TrainingExample("O que nasce a partir de uma classe?", "Os objetos são criados a partir de uma classe."));
-        this.data.add(new TrainingExample("Encapsulamento serve para esconder informações?", "Sim. Ele restringe o acesso direto aos dados internos de um objeto."));
-        this.data.add(new TrainingExample("Por que usar getters em vez de acessar atributos diretamente?", "Porque eles permitem controlar a leitura dos dados."));
-        this.data.add(new TrainingExample("Os setters existem para quê?", "Eles permitem alterar atributos de forma controlada."));
-        this.data.add(new TrainingExample("Quando faz sentido usar herança?", "Quando uma classe pode reutilizar características de outra."));
-        this.data.add(new TrainingExample("Qual é a principal vantagem da herança?", "Ela reduz duplicação de código e favorece o reaproveitamento."));
-        this.data.add(new TrainingExample("O que o polimorfismo permite fazer?", "Permite tratar objetos diferentes de maneira uniforme por meio da mesma interface."));
-        this.data.add(new TrainingExample("Por que interfaces são bastante utilizadas?", "Porque desacoplam a implementação do contrato esperado."));
-        this.data.add(new TrainingExample("Sempre preciso criar um construtor?", "Não. Se nenhum for declarado, o Java cria um construtor padrão."));
-        this.data.add(new TrainingExample("Para que o Java usa um construtor?", "Para inicializar objetos durante sua criação."));
-        this.data.add(new TrainingExample("Por que existe a palavra-chave this?", "Ela permite acessar os membros do próprio objeto."));
-        this.data.add(new TrainingExample("Quando um método deve ser static?", "Quando ele não depende dos dados de uma instância específica."));
-        this.data.add(new TrainingExample("O método main pode ser considerado especial?", "Sim. Ele é o ponto inicial da execução de uma aplicação Java."));
-        this.data.add(new TrainingExample("O banco de dados guarda apenas textos?", "Não. Ele pode armazenar diversos tipos de informações."));
-        this.data.add(new TrainingExample("Para que serve uma chave primária em uma tabela?", "Ela identifica cada registro de maneira única."));
-        this.data.add(new TrainingExample("Git serve apenas para fazer backup?", "Não. Ele controla versões e registra o histórico das alterações."));
-        this.data.add(new TrainingExample("Por que criar uma branch antes de desenvolver uma funcionalidade?", "Porque ela permite trabalhar isoladamente sem afetar a versão principal."));
-        this.data.add(new TrainingExample("Se eu quiser juntar o trabalho de duas branches, qual operação devo usar?", "Você deve realizar um merge."));
-        this.data.add(new TrainingExample("Qual é a função de uma API em um sistema?", "Ela permite que diferentes aplicações se comuniquem de forma padronizada."));
-        this.data.add(new TrainingExample("Backend é responsável pela interface gráfica?", "Não. O backend normalmente cuida das regras de negócio e do acesso aos dados."));
-        this.data.add(new TrainingExample("Quem responde às requisições feitas pelo frontend?", "O backend processa a requisição e envia uma resposta."));
-        this.data.add(new TrainingExample("O frontend conversa diretamente com o banco de dados?", "Normalmente não. Essa comunicação é feita por meio do backend."));
-        this.data.add(new TrainingExample("Por que separar frontend e backend?", "Porque isso melhora a organização, manutenção e escalabilidade da aplicação."));
-        this.data.add(new TrainingExample("Por que uma função recursiva precisa de uma condição de parada?", "Sem uma condição de parada, a função continua chamando a si mesma indefinidamente."));
-        this.data.add(new TrainingExample("Como saber se um problema pode ser resolvido com recursão?", "Quando ele pode ser dividido em subproblemas menores semelhantes ao problema original."));
-        this.data.add(new TrainingExample("Toda solução recursiva pode ser escrita com laços?", "Na maioria dos casos sim, utilizando estruturas iterativas e, às vezes, uma pilha."));
-        this.data.add(new TrainingExample("Qual é o risco de usar recursão sem cuidado?", "Ela pode provocar estouro de pilha caso haja chamadas recursivas em excesso."));
-        this.data.add(new TrainingExample("Uma árvore binária precisa estar ordenada?", "Não. Apenas a árvore binária de busca segue regras de ordenação."));
-        this.data.add(new TrainingExample("O que torna uma árvore binária diferente de uma árvore comum?", "Na árvore binária cada nó possui no máximo dois filhos."));
-        this.data.add(new TrainingExample("Em uma árvore binária de busca, onde ficam os valores maiores que a raiz?", "Eles ficam na subárvore direita."));
-        this.data.add(new TrainingExample("Posso inserir qualquer valor em uma árvore binária de busca?", "Sim, desde que a propriedade de ordenação da árvore seja mantida."));
-        this.data.add(new TrainingExample("Por que uma árvore binária de busca facilita pesquisas?", "Porque elimina parte das comparações ao seguir a ordem dos valores."));
-        this.data.add(new TrainingExample("O Merge Sort modifica a lista dividindo ela em partes?", "Sim. Ele divide a lista em partes menores antes de realizar a intercalação."));
-        this.data.add(new TrainingExample("Depois de dividir os dados, o que o Merge Sort faz?", "Ele combina as partes já ordenadas para formar a lista final."));
-        this.data.add(new TrainingExample("O Quick Sort sempre escolhe um pivô?", "Sim. O pivô é usado para separar os elementos em diferentes grupos."));
-        this.data.add(new TrainingExample("A escolha do pivô influencia o Quick Sort?", "Sim. Um pivô ruim pode reduzir o desempenho do algoritmo."));
-        this.data.add(new TrainingExample("O Bubble Sort continua comparando elementos mesmo após uma troca?", "Sim. Ele percorre a coleção realizando novas comparações até que esteja ordenada."));
-        this.data.add(new TrainingExample("Por que o Bubble Sort é mais usado para estudo do que em projetos grandes?", "Porque sua eficiência é inferior à de algoritmos mais modernos."));
-        this.data.add(new TrainingExample("Quando dizem que um algoritmo é O(n), o que isso indica?", "Indica que seu custo cresce aproximadamente de forma linear com a entrada."));
-        this.data.add(new TrainingExample("Big O considera o computador utilizado na análise?", "Não. Ela descreve o comportamento do algoritmo independentemente do hardware."));
-        this.data.add(new TrainingExample("Duas soluções podem resolver o mesmo problema com Big O diferente?", "Sim. Algoritmos diferentes podem ter desempenhos diferentes para o mesmo problema."));
-        this.data.add(new TrainingExample("Uma classe em Java cria objetos automaticamente?", "Não. É necessário instanciar a classe para criar objetos."));
-        this.data.add(new TrainingExample("Posso criar vários objetos da mesma classe?", "Sim. Cada objeto é uma instância independente da classe."));
-        this.data.add(new TrainingExample("Se eu não escrever um construtor, o Java impede criar objetos?", "Não. O Java fornece um construtor padrão quando nenhum é declarado."));
-        this.data.add(new TrainingExample("Por que alguns métodos são declarados como static?", "Porque pertencem à classe e podem ser utilizados sem criar um objeto."));
-        this.data.add(new TrainingExample("Dentro de um método, quando faz sentido usar this?", "Quando é necessário referenciar explicitamente o objeto atual."));
-        this.data.add(new TrainingExample("Uma interface pode definir comportamentos sem implementar a lógica?", "Sim. Ela define apenas o contrato que as classes devem seguir."));
-        this.data.add(new TrainingExample("Uma classe consegue implementar mais de uma interface?", "Sim. Uma classe pode implementar várias interfaces."));
-        this.data.add(new TrainingExample("Uma classe filha perde os métodos da classe pai?", "Não. Ela herda os métodos acessíveis da classe pai."));
-        this.data.add(new TrainingExample("Qual é a vantagem de reutilizar código por herança?", "Ela reduz duplicação e facilita a manutenção."));
-        this.data.add(new TrainingExample("Por que o polimorfismo é útil em sistemas grandes?", "Porque permite trabalhar com diferentes implementações usando a mesma interface."));
-        this.data.add(new TrainingExample("Uma tabela de banco de dados pode armazenar vários registros?", "Sim. Cada linha representa um registro diferente."));
-        this.data.add(new TrainingExample("É possível identificar um registro usando a chave primária?", "Sim. A chave primária identifica cada registro de forma única."));
-        this.data.add(new TrainingExample("Uma API REST precisa devolver apenas dados em JSON?", "Não. JSON é comum, mas outros formatos também podem ser utilizados."));
-        this.data.add(new TrainingExample("Quem normalmente consome uma API REST?", "Aplicações como frontends, aplicativos móveis ou outros sistemas."));
-        this.data.add(new TrainingExample("O backend pode acessar diretamente o banco de dados?", "Sim. Essa é uma de suas principais responsabilidades."));
-        this.data.add(new TrainingExample("O backend executa as regras de negócio da aplicação?", "Sim. Ele processa as regras antes de retornar uma resposta."));
-        this.data.add(new TrainingExample("Fazer um commit salva o histórico do projeto?", "Sim. Cada commit registra um conjunto de alterações no repositório."));
-        this.data.add(new TrainingExample("Posso trabalhar em uma funcionalidade sem alterar a branch principal?", "Sim. Basta criar uma nova branch para desenvolver essa funcionalidade."));
-        this.data.add(new TrainingExample("Depois de terminar uma branch, como ela normalmente é incorporada ao projeto?", "Ela costuma ser integrada utilizando um merge."));
+        List<TrainingExample> examples = new ArrayList<>();
+
+        // Conheça o CineClub
+        add(examples, """
+                Posso te ajudar a conhecer o CineClub Indie e planejar sua visita. Posso explicar como
+                funcionam as salas e as sessões especiais, comparar os planos do Clube, informar preços
+                e regras dos ingressos e tirar dúvidas sobre acessibilidade e o Café-Bistrô.
+                Se quiser uma ideia pra começar, pergunte: “Como funciona a Sessão Secreta?”,
+                “Qual plano inclui filmes em 35 mm?” ou “O que acontece se chover no Terraço?”.
+                """,
+                "Me diga o que você pode responder",
+                "Sobre o que posso perguntar?",
+                "O que você sabe sobre o CineClub?",
+                "Não sei o que perguntar. Por onde começo?",
+                "Com o que você consegue me ajudar?",
+                "Que tipo de dúvida você responde?",
+                "Me dá algumas ideias de perguntas");
+        add(examples, """
+                O CineClub Indie é um cinema independente de rua com filmes autorais, clássicos restaurados,
+                mostras temáticas, sessões em película e um Café-Bistrô. A programação inclui a Sessão Secreta,
+                o Cineclube com Debate e o Noitão da Madrugada.
+                """,
+                "Oi, tudo bem?",
+                "Olá, o que é o CineClub Indie?",
+                "É minha primeira visita. O que tem de diferente nesse cinema?",
+                "Quero conhecer o CineClub. Que tipo de filme passa aí?");
+        add(examples, """
+                O CineClub Indie funciona todos os dias, das 13h às 23h30. A bilheteria física e os totens
+                abrem 30 minutos antes da primeira sessão do dia. Eventos como o Noitão têm horário próprio.
+                """,
+                "Que horas o cineclub abre e fecha?",
+                "Qual o horário de funcionamento aos domingos?",
+                "A bilheteria abre quanto tempo antes da primeira sessão?");
+        add(examples, """
+                Filmes estrangeiros passam com áudio original e legendas em português. A exceção é a matinê
+                infantil de domingo, às 14h, que é dublada.
+                """,
+                "Os filmes estrangeiros são dublados ou legendados?",
+                "Tem sessão infantil dublada no domingo?",
+                "Vou com crianças. Qual sessão tem áudio em português?");
+        add(examples, """
+                Você pode entrar até 15 minutos após o horário marcado. Passado esse prazo, a porta fecha
+                sem reembolso. Antes do filme, há cerca de cinco minutos de avisos e programação local.
+                """,
+                "Até quantos minutos de atraso posso entrar?",
+                "Tô atrasado uns 10 minutos, ainda consigo entrar na sala?",
+                "Se eu atrasar 20 minutos, perco o ingresso?");
+        add(examples, """
+                Se uma queda de energia, falha de áudio ou problema de projeção durar mais de 15 minutos,
+                todas as pessoas presentes recebem um voucher digital de cortesia válido por 60 dias.
+                """,
+                "O que acontece se o projetor quebrar no meio do filme?",
+                "Caiu a energia e a sessão parou. Ganho um voucher?",
+                "Quanto tempo vale o voucher por falha na projeção?");
+        add(examples, """
+                O uso de celular com a tela acesa é proibido durante a exibição. A primeira ocorrência
+                gera uma advertência verbal. Em caso de reincidência, a pessoa pode ser convidada a sair
+                sem reembolso.
+                """,
+                "Posso mexer no celular durante a sessão?",
+                "Pode usar tela acesa na sala de cinema?");
+
+        // Salas e formatos
+        add(examples, """
+                A Sala Lumière tem 120 lugares em poltronas tradicionais, projeção digital 4K, projeção
+                em película de 35 mm e som Dolby Atmos. Recebe estreias, clássicos em 35 mm e mostras principais.
+                """,
+                "Qual sala do CineClub passa filmes em 35 mm?",
+                "O que tem na Sala Lumière?",
+                "Qual sala tem som Atmos e projeção 4K?");
+        add(examples, """
+                A Sala Varda tem 48 lugares em poltronas duplas tipo sofá. É uma sala intimista com acústica
+                voltada para a voz, usada para filmes autorais e para o Cineclube com Debate.
+                """,
+                "Qual sala tem poltrona dupla tipo sofá?",
+                "Como é a Sala Varda?",
+                "Em qual sala passam os filmes autorais?");
+        add(examples, """
+                A Sala Terraço tem 60 lugares ao ar livre e recebe sessões depois das 19h30.
+                Cada pessoa usa um fone sem fio individual para ouvir o filme.
+                """,
+                "Como funciona o cinema ao ar livre?",
+                "Na Sala Terraço o som sai por fones?",
+                "Que horas acontecem as sessões do Terraço?");
+        add(examples, """
+                Se chover antes da sessão na Sala Terraço ou nos primeiros 30 minutos, ela vai para uma sala
+                coberta se houver disponibilidade. Caso contrário, é emitido um voucher válido por 60 dias.
+                """,
+                "O que acontece se chover na sessão do Terraço?",
+                "Comprei ingresso pro cinema ao ar livre e começou a chover. E agora?",
+                "Chuva antes do filme no Terraço dá direito a voucher?");
+
+        // Ingressos e visita
+        add(examples, """
+                Na programação regular, de segunda a quarta, o ingresso custa R$ 28,00 inteira e R$ 14,00 meia.
+                De quinta a domingo e nos feriados, custa R$ 38,00 inteira e R$ 19,00 meia. Sessões em 35 mm
+                e mostras especiais custam R$ 42,00 inteira e R$ 21,00 meia. A Sessão Secreta custa R$ 20,00
+                por ingresso, com preço promocional único.
+                """,
+                "Quanto custa o ingresso avulso do CineClub?",
+                "É mais barato ir ao cinema durante a semana?",
+                "Quanto pago de meia num domingo?",
+                "Qual é o preço de uma sessão em película 35 mm?",
+                "Quero ver uma mostra especial. Quanto é a inteira?");
+        add(examples, """
+                O CineClub aceita meia-entrada para estudantes com CIE/DNE vigente, pessoas com 60 anos ou mais,
+                pessoas com deficiência e um acompanhante, professores da rede pública e jovens com ID Jovem.
+                Apresente o documento original ou digital oficial na entrada, inclusive em compras online.
+                """,
+                "Quem tem direito à meia-entrada?",
+                "Comprei meia online. Preciso mostrar a carteirinha na porta?",
+                "Acompanhante de pessoa com deficiência também paga meia?",
+                "Estudante, professor de escola pública e idoso pagam meia?");
+        add(examples, """
+                Para sessões classificadas até 16 anos, menores abaixo da idade indicada podem entrar
+                acompanhados de responsável legal ou com autorização assinada. Sessões de 18 anos são
+                restritas a maiores de idade, mesmo se o menor estiver acompanhado.
+                """,
+                "Meu filho tem 12 anos. Pode entrar numa sessão de 16 comigo?",
+                "Acompanhado dos pais, menor pode ver filme de 18 anos?",
+                "Como funciona a classificação indicativa do CineClub?");
+        add(examples, """
+                Você pode pedir estorno integral ou trocar assento ou sessão pelo site até duas horas antes
+                do horário marcado. Depois desse limite, a troca e o reembolso não estão disponíveis.
+                """,
+                "Posso cancelar meu ingresso e receber o dinheiro de volta?",
+                "Qual o prazo para trocar a sessão ou remarcar meu ingresso?",
+                "Comprei pro horário errado. Dá pra mudar pelo site?");
+        add(examples, """
+                O site aceita cartão de crédito, débito e Pix. Os totens aceitam cartão de crédito, débito
+                ou aproximação. Dinheiro é aceito somente na bilheteria física.
+                """,
+                "Quais formas de pagamento o cinema aceita?",
+                "Dá pra pagar via Pix no totem?",
+                "Consigo comprar ingresso em dinheiro na bilheteria?");
+        add(examples, """
+                O mapa segura os assentos escolhidos por 10 minutos enquanto você paga. O QR Code de
+                pagamento por Pix também vale por 10 minutos. Se expirar, volte à seleção de assentos
+                para gerar uma nova cobrança.
+                """,
+                "Quanto tempo meu assento fica reservado antes de pagar?",
+                "Meu Pix venceu. Como faço pra comprar o ingresso?",
+                "Por que meu lugar saiu do carrinho?");
+        add(examples, """
+                Após a aprovação do pagamento, o QR Code do ingresso fica em Meus Ingressos no site e
+                também é enviado por e-mail. Mostre o QR Code ao chegar à sala. Em caso de meia-entrada
+                ou ingresso do Clube, leve o documento correspondente.
+                """,
+                "Preciso imprimir o ingresso ou posso mostrar no celular?",
+                "Onde acho o QR Code do meu ingresso?",
+                "O ingresso comprado pelo site chega por e-mail?");
+
+        // Clube CineClub
+        add(examples, """
+                O Plano Sessão custa R$ 29,90 por mês e dá quatro ingressos mensais para a programação
+                regular de segunda a quarta. Mostras, sessões em 35 mm e pré-estreias ficam fora do plano,
+                que também não inclui desconto no Café-Bistrô nem ingresso para acompanhante.
+                """,
+                "Quais são os benefícios do Plano Sessão?",
+                "Qual é o plano mais barato e quantos ingressos ele dá?",
+                "Posso usar o Plano Sessão no sábado ou em uma sessão 35 mm?");
+        add(examples, """
+                O Plano Película custa R$ 59,90 por mês e dá ingressos ilimitados todos os dias, incluindo
+                mostras, 35 mm e pré-estreias. Inclui 10% de desconto no Café-Bistrô. Para o Noitão,
+                o plano dá acesso ao ingresso com preço de assinante.
+                """,
+                "Como funciona o Plano Película?",
+                "Quero ver clássicos em 35 mm e mostras sem pagar o plano mais caro. Qual escolher?",
+                "Quanto custa o Plano Película e qual o desconto no café?");
+        add(examples, """
+                O Plano Curador custa R$ 89,90 por mês e dá ingressos ilimitados todos os dias, incluindo
+                mostras, 35 mm e pré-estreias. Inclui um ingresso grátis para acompanhante por mês, em qualquer
+                dia, 15% de desconto no Café-Bistrô e pré-venda do Noitão e de pré-estreias 48 horas antes.
+                """,
+                "O que vem no Plano Curador?",
+                "Qual plano dá ingresso grátis pra acompanhante?",
+                "Qual assinatura tem pré-venda antecipada do Noitão?");
+        add(examples, """
+                O Sessão custa R$ 29,90 e cobre quatro sessões regulares por mês, de segunda a quarta.
+                O Película custa R$ 59,90 e atende quem quer ir em qualquer dia e ver mostras, 35 mm e
+                pré-estreias. O Curador custa R$ 89,90 e soma um ingresso mensal para acompanhante,
+                desconto maior no Café-Bistrô e acesso à pré-venda.
+                """,
+                "Qual é a diferença entre Sessão, Película e Curador?",
+                "Que planos o CineClub oferece?",
+                "Vou muito ao cinema e às vezes levo alguém. Qual assinatura vale mais a pena?");
+        add(examples, """
+                A assinatura é pessoal e intransferível. A entrada exige documento com foto para conferir
+                o titular. O Plano Curador inclui um ingresso grátis para acompanhante por mês.
+                """,
+                "Posso emprestar minha assinatura pra outra pessoa?",
+                "Dá pra usar meu plano pra outra pessoa entrar no meu lugar?");
+        add(examples, """
+                Você pode manter até duas reservas futuras simultâneas pelo Clube. Se aparecer CLB-02,
+                você atingiu esse limite. Cancele uma reserva ativa dentro do prazo ou faça check-in
+                em uma das sessões reservadas para liberar vaga.
+                """,
+                "Quantas reservas posso manter no Clube ao mesmo tempo?",
+                "Não tô conseguindo reservar um terceiro filme. Como libero uma vaga?",
+                "Apareceu CLB-02 ao reservar. O que significa?");
+        add(examples, """
+                O código CLB-08 aparece quando o Plano Sessão não cobre a sessão escolhida. O plano
+                vale para programação regular de segunda a quarta. Para ir de quinta a domingo,
+                assistir a uma mostra ou ver um filme em 35 mm, você pode comprar ingresso avulso
+                ou usar um plano Película ou Curador.
+                """,
+                "O que significa CLB-08?",
+                "Meu Plano Sessão deu erro ao tentar reservar uma mostra. Por quê?");
+        add(examples, """
+                Faltar a uma sessão reservada pelo Clube sem cancelar com duas horas de antecedência
+                gera um alerta. Duas faltas no mesmo mês bloqueiam novas reservas pelo Clube por sete dias.
+                """,
+                "O que acontece se eu faltar a uma sessão reservada pelo Clube?",
+                "Faltei duas vezes no mês. Por quanto tempo fico sem reservar?");
+        add(examples, """
+                Você pode pausar a assinatura por até 30 dias uma vez a cada 12 meses. Faça a pausa
+                pelo painel da conta no site.
+                """,
+                "Vou viajar. Posso congelar minha assinatura por um mês?",
+                "Quantas vezes consigo pausar o plano do Clube?");
+        add(examples, """
+                O Clube não tem fidelidade. O upgrade entra em vigor na hora com cobrança proporcional.
+                O downgrade e o cancelamento passam a valer no fim do ciclo já pago. A mudança pode ser
+                solicitada no painel da conta no site.
+                """,
+                "O clube tem fidelidade? Posso cancelar quando quiser?",
+                "Se eu fizer upgrade hoje, quando o plano novo começa?",
+                "Quando começa a valer a troca pra um plano mais barato?");
+
+        // Programação e eventos
+        add(examples, """
+                Na noite da última sexta-feira do mês, o Noitão começa à meia-noite, na virada para
+                sábado, e vai até as 6h de sábado. São três filmes temáticos e um café da manhã simples
+                ao final. O ingresso custa R$ 55,00, ou R$ 30,00 para assinantes Película e Curador.
+                Pode levar manta e almofada pequena. Depois da 1h, quem sair do prédio não poderá voltar.
+                """,
+                "Como funciona o Noitão da Madrugada?",
+                "O Noitão é de quinta pra sexta ou de sexta pra sábado?",
+                "Quanto pago no Noitão se tenho o Plano Película?",
+                "Posso sair e voltar depois da 1h no Noitão?",
+                "O Noitão tem café da manhã e pode levar cobertor?");
+        add(examples, """
+                A Sessão Secreta acontece toda quarta, às 21h, por R$ 20,00 com preço promocional único.
+                O site divulga o gênero, a década e a duração. O título só é revelado na sala quando
+                as luzes se apagam.
+                """,
+                "Como funciona a Sessão Secreta?",
+                "Vocês contam qual é o filme surpresa antes de comprar?",
+                "Que dia tem filme surpresa e quanto custa?");
+        add(examples, """
+                O Cineclube com Debate acontece toda quinta, às 20h, na Sala Varda. Depois do filme,
+                há 30 minutos de conversa aberta com um crítico ou convidado.
+                """,
+                "Tem alguma sessão com conversa depois do filme?",
+                "Como funciona o Cineclube com Debate?",
+                "Quero discutir o filme com outras pessoas. Qual sessão vocês indicam?");
+        add(examples, """
+                A Sessão Sensorial, também chamada Sessão Azul, acontece no primeiro sábado do mês
+                às 14h. Tem meia-luz, volume reduzido e portas livres para circular, com adaptação
+                para pessoas autistas ou com hipersensibilidade sensorial.
+                """,
+                "Tem sessão adaptada para pessoas autistas?",
+                "Quando acontece a Sessão Azul?",
+                "Quero uma sessão com som mais baixo e luz acesa. Tem alguma?");
+        add(examples, """
+                A Sessão Bebê a Bordo acontece toda quarta, às 14h, para responsáveis com bebês de
+                até 18 meses. Ela oferece volume suave, ar-condicionado ameno e trocador na sala.
+                """,
+                "Dá pra ir ao cinema com um bebê de 10 meses?",
+                "Quando é a sessão Bebê a Bordo?",
+                "Qual sessão tem trocador e volume mais baixo para bebês?");
+        add(examples, """
+                A Mostra de Curtas Locais recebe filmes de até 20 minutos de diretores independentes.
+                Envie um link privado do Vimeo ou YouTube na aba de submissões do site. Os selecionados
+                passam antes dos longas em cartaz e precisam ser entregues em DCP.
+                """,
+                "Como inscrevo meu curta na mostra do CineClub?",
+                "Meu filme tem 15 minutos. Posso mandar um link privado pra seleção?");
+        add(examples, """
+                A locação de salas e as sessões escolares estão disponíveis de segunda a sexta,
+                das 9h às 12h, com agendamento de pelo menos 15 dias de antecedência.
+                """,
+                "Posso agendar uma sessão escolar de manhã?",
+                "Dá pra alugar uma sala para meu grupo? Com quanto tempo marco?");
+
+        // Café, conveniência e acessibilidade
+        add(examples, """
+                O Café-Bistrô serve cafés especiais, chás, vinhos em taça, cervejas artesanais,
+                quiches, bolos e pipoca artesanal com manteiga de ervas ou azeite trufado.
+                """,
+                "O que tem pra comer e beber no Café-Bistrô?",
+                "Tem pipoca tradicional ou algum sabor diferente?",
+                "Vocês servem café especial e vinho?");
+        add(examples, """
+                Taças e garrafas de vidro ficam fora das salas. Para bebidas compradas no Café-Bistrô,
+                o CineClub usa um copo reutilizável com caução de R$ 10,00. O valor é devolvido por
+                inteiro quando você entrega o copo no balcão depois da sessão.
+                """,
+                "Por que cobraram dez reais pelo copo?",
+                "Posso entrar na sala com taça de vinho ou garrafa de vidro?",
+                "Como recupero a caução do copo reutilizável?");
+        add(examples, """
+                Você pode levar lanches secos, sem cheiro forte, em embalagem silenciosa. Refeições
+                quentes de fora e bebidas alcoólicas trazidas de fora ficam fora das salas.
+                """,
+                "Pode levar comida de fora pro cinema?",
+                "Posso levar meu próprio lanche ou entrar com uma refeição quente?");
+        add(examples, """
+                O estacionamento conveniado ao lado custa R$ 18,00 por até quatro horas.
+                Valide o ticket na bilheteria. O bicicletário no pátio externo é gratuito.
+                Leve seu próprio cadeado.
+                """,
+                "Onde posso estacionar e quanto custa?",
+                "Vou de bicicleta. Tem bicicletário?",
+                "Como valido o ticket do estacionamento?");
+        add(examples, """
+                Pets podem ficar no pátio e no Café-Bistrô. Dentro das salas de projeção, o acesso
+                é permitido apenas para cães-guia identificados.
+                """,
+                "O CineClub é pet friendly?",
+                "Posso ir ao Café-Bistrô com meu cachorro e depois entrar na sala?",
+                "Cão-guia pode acompanhar na sessão?");
+        add(examples, """
+                Itens encontrados ficam na recepção por 30 dias. Após o prazo, roupas e objetos
+                comuns vão para doação e documentos oficiais são entregues aos Correios.
+                """,
+                "Esqueci meu casaco na sala. Onde procuro?",
+                "Tem achados e perdidos? Por quanto tempo guardam os objetos?");
+        add(examples, """
+                O CineClub tem elevador e lugares sinalizados para cadeirantes com assento para
+                acompanhante ao lado. Há empréstimo gratuito de fones para audiodescrição, conectados
+                ao Wi-Fi interno da sala. Sessões com legenda descritiva trazem o selo CC.
+                """,
+                "As salas têm acesso para cadeirante e lugar para acompanhante?",
+                "Tem audiodescrição e como pego um fone emprestado?",
+                "O que quer dizer o selo CC na programação?",
+                "Quais recursos de acessibilidade o CineClub oferece?");
+
+        data = List.copyOf(examples);
     }
 
     public List<TrainingExample> getData() {
-        return this.data;
+        return data;
+    }
+
+    private static void add(List<TrainingExample> examples, String answer, String... questions) {
+        String response = answer.strip().replaceAll("\\R\\s*", " ");
+        for (String question : questions) {
+            examples.add(new TrainingExample(question, response));
+        }
     }
 }

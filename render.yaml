@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: semantic-chatbot-api
+    runtime: docker
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
