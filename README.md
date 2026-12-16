@@ -4,7 +4,9 @@ O CineClub Indie é um cinema de rua fictício que exibe filmes em 35 mm, organi
 
 O projeto implementa a busca em Java com KNN e similaridade de cosseno. O Gemini recebe os resultados dessa busca e redige a resposta. A API foi feita com Java 25 e Spring Boot.
 
-Para usar a interface de chat, veja o [repositório do frontend](https://github.com/Thiago-Tolosa/chatbot_movie_theater_front). Em desenvolvimento, o Vite encaminha as chamadas para a API local na porta `8080`.
+[Experimente o chat do CineClub Indie](https://cineclub-indie-frontend.vercel.app/). Após um período de inatividade, a primeira resposta pode levar cerca de um minuto.
+
+O [código do frontend](https://github.com/Thiago-Tolosa/chatbot_movie_theater_front) fica em um repositório separado. Em desenvolvimento, o Vite encaminha as chamadas para a API local na porta `8080`.
 
 ## Rodando localmente
 
